@@ -8,7 +8,6 @@ export default function AIChatbot() {
   const [messages, setMessages] = useState([]);
   const messagesEndRef = useRef(null);
 
-  // Dil değiştiğinde başlangıç karşılama mesajını otomatik güncelle
   useEffect(() => {
     setMessages([
       {
@@ -31,7 +30,6 @@ export default function AIChatbot() {
     setMessages(newMessages);
     setInput('');
 
-    // Basit anahtar kelime eşleştirme ile çok dilli akıllı yanıt
     const lower = userText.toLowerCase();
     let reply = t.aiFallback;
 
@@ -41,7 +39,8 @@ export default function AIChatbot() {
       lower.includes('fähigkeit') || 
       lower.includes('araç') || 
       lower.includes('tool') ||
-      lower.includes('cpts')
+      lower.includes('cpts') ||
+      lower.includes('htb')
     ) {
       reply = t.aiSkillResponse;
     } else if (
@@ -70,7 +69,6 @@ export default function AIChatbot() {
 
   return (
     <div className="fixed bottom-6 right-6 z-50">
-      {/* Yuvarlak Açma / Kapatma Butonu */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
@@ -83,11 +81,8 @@ export default function AIChatbot() {
         </button>
       )}
 
-      {/* Chat Penceresi */}
       {isOpen && (
         <div className="w-[340px] sm:w-[380px] h-[480px] bg-[#0c101c]/95 backdrop-blur-xl border border-purple-900/40 rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-          
-          {/* Header */}
           <div className="px-4 py-3 bg-[#111827]/80 border-b border-purple-900/30 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full bg-purple-600/20 border border-purple-500/30 flex items-center justify-center text-purple-300 font-bold text-xs font-mono">
@@ -111,7 +106,6 @@ export default function AIChatbot() {
             </button>
           </div>
 
-          {/* Mesaj Listesi */}
           <div className="flex-1 p-4 overflow-y-auto space-y-3 text-xs leading-relaxed font-sans">
             {messages.map((m, idx) => (
               <div
@@ -132,7 +126,6 @@ export default function AIChatbot() {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Mesaj Gönderme Formu */}
           <form onSubmit={handleSend} className="p-3 border-t border-purple-900/30 bg-[#0d1322]">
             <div className="flex items-center gap-2 bg-slate-900/90 rounded-xl px-3 py-1.5 border border-purple-900/40 focus-within:border-purple-500 transition-colors">
               <input
@@ -153,7 +146,6 @@ export default function AIChatbot() {
               </button>
             </div>
           </form>
-
         </div>
       )}
     </div>
